@@ -26,7 +26,7 @@ struct StrongReminderApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ReminderListView()
+            RootTabView()
                 .environmentObject(store)
                 .environmentObject(callKitService)
                 .onAppear {
