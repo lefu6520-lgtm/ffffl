@@ -56,7 +56,11 @@ struct ReminderEditView: View {
                         showingSoundPicker = true
                     } label: {
                         HStack {
+                            IconBadge(systemName: "music.note",
+                                      tint: Theme.Colors.wallet,
+                                      size: 28)
                             Text("铃声")
+                                .foregroundStyle(.primary)
                             Spacer()
                             Text(displaySoundName)
                                 .foregroundStyle(.secondary)
@@ -65,15 +69,27 @@ struct ReminderEditView: View {
                                 .foregroundStyle(.tertiary)
                         }
                     }
-                    .foregroundStyle(.primary)
                 }
 
-                Section("强度") {
-                    Toggle("强提醒（伪来电）", isOn: $useStrongAlert)
+                Section {
+                    Toggle(isOn: $useStrongAlert) {
+                        HStack {
+                            IconBadge(systemName: "phone.fill",
+                                      tint: Theme.Colors.accent,
+                                      size: 28)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("强提醒（伪来电）")
+                                Text("静音/勿扰下也会响铃振动")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                } header: {
+                    Text("强度")
+                } footer: {
                     if useStrongAlert {
-                        Text("静音/勿扰模式下也会响铃并振动")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Text("到点将以来电界面弹出，接听=已读，挂断=稍后提醒。")
                     }
                 }
 
@@ -92,6 +108,7 @@ struct ReminderEditView: View {
                     }
                 }
             }
+            .tint(Theme.Colors.accent)
             .navigationTitle(editing == nil ? "新建提醒" : "编辑提醒")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -101,6 +118,7 @@ struct ReminderEditView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("保存", action: save)
                         .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .foregroundStyle(Theme.Colors.accent)
                 }
             }
             .sheet(isPresented: $showingSoundPicker) {
